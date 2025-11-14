@@ -1,0 +1,27 @@
+# app/api/student_api.py
+from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy.orm import Session
+
+from app.db.database import get_db
+from app.db import crud_student
+from app.models.schemas import StudentCreate, StudentRead
+
+router = APIRouter(prefix="/students", tags=["Students"])
+
+@router.get("/", response_model=list[StudentRead])
+def get_students(db: Session = Depends(get_db)):
+    return crud_student.get_all_students(db)
+
+@router.post("/", response_model=StudentRead)
+def create_student(student: StudentCreate, db: Session = Depends(get_db)):
+    existing = crud_student.get_student_by_telegram_id(db, student.telegram_id)
+    if existing:
+        raise HTTPException(status_code=400, detail="Student already exists")
+    return crud_student.create_student(db, student)
+
+@router.delete("/delete/{telegram_id}")
+def delete_student(telegram_id: int, db: Session = Depends(get_db)):
+    result = crud_student.delete_student_by_telegram_id(db, telegram_id)
+    if not result:
+        raise HTTPException(status_code=404, detail="Student not found")
+    return {"status": "deleted"}
