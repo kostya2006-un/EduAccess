@@ -13,6 +13,8 @@ services:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    networks:
+      - edu_net
 
   web:
     build: .
@@ -26,6 +28,12 @@ services:
       - db
     volumes:
       - .:/app
+    networks:
+      - edu_net
 
 volumes:
   postgres_data:
+
+networks:
+  edu_net:
+    external: true
