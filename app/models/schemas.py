@@ -43,7 +43,7 @@ class StudentRead(StudentBase):
 class TutorBase(BaseModel):
     username: Optional[str] = None
     description: Optional[str] = None
-    photo_url: Optional[HttpUrl] = None
+    photo_url: Optional[str] = None
     price_per_lesson: Optional[float] = None
     lesson_duration: Optional[int] = None
 
@@ -54,10 +54,10 @@ class TutorCreate(TutorBase):
 class TutorUpdate(BaseModel):
     username: Optional[str] = None
     description: Optional[str] = None
-    photo_url: Optional[HttpUrl] = None
+    photo_url: Optional[str] = None
     price_per_lesson: Optional[float] = None
     lesson_duration: Optional[int] = None
-    subject_ids: Optional[List[int]] = None  # <-- обновление предметов
+    subject_ids: Optional[List[int]] = None
 
 class TutorRead(TutorBase):
     id: int
