@@ -1,9 +1,7 @@
-# app/models/students.py
 from sqlalchemy import Column, Integer, String, Table, ForeignKey
 from sqlalchemy.orm import relationship
 from app.db.database import Base
 
-# association table — many-to-many students <-> subjects
 student_subjects = Table(
     "student_subjects",
     Base.metadata,
@@ -17,8 +15,10 @@ class Student(Base):
     id = Column(Integer, primary_key=True, index=True)
     telegram_id = Column(Integer, unique=True, nullable=False, index=True)
     username = Column(String(100), nullable=True)
+    age = Column(Integer, nullable=True)
+    bio = Column(String(500), nullable=True)
+    photo_url = Column(String(300), nullable=True)
 
-    # many-to-many: напрямую к Subject (не к промежуточной модели)
     subjects = relationship(
         "Subject",
         secondary=student_subjects,

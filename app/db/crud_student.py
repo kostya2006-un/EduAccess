@@ -1,4 +1,3 @@
-# app/db/crud_student.py
 from typing import Optional, List
 
 from fastapi import HTTPException
@@ -35,6 +34,9 @@ def create_student(db: Session, data: StudentCreate):
     student = Student(
         telegram_id=data.telegram_id,
         username=data.username,
+        age=data.age,
+        bio=data.bio,
+        photo_url=data.photo_url,
     )
 
     subjects = validate_subject_ids(db, data.subject_ids)
@@ -75,4 +77,3 @@ def delete_student_by_telegram_id(db: Session, telegram_id: int) -> bool | None:
     db.delete(student)
     db.commit()
     return True
-

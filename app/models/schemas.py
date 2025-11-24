@@ -20,6 +20,9 @@ class SubjectRead(SubjectBase):
 
 class StudentBase(BaseModel):
     username: Optional[str] = None
+    age: Optional[int] = None
+    bio: Optional[str] = None
+    photo_url: Optional[str] = None
 
 class StudentCreate(StudentBase):
     telegram_id: int
@@ -27,7 +30,10 @@ class StudentCreate(StudentBase):
 
 class StudentUpdate(BaseModel):
     username: Optional[str] = None
-    subject_ids: Optional[List[int]] = None  # <-- обновление предметов
+    age: Optional[int] = None
+    bio: Optional[str] = None
+    photo_url: Optional[str] = None
+    subject_ids: Optional[List[int]] = None
 
 class StudentRead(StudentBase):
     id: int
@@ -36,7 +42,6 @@ class StudentRead(StudentBase):
 
     class Config:
         orm_mode = True
-
 
 # === TUTOR ===
 
